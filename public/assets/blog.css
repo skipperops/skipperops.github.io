@@ -78,7 +78,7 @@ header.site-header {
   padding: 15px 18px;
   border-bottom: 1px solid var(--portal-navy-dark);
 }
-.site-name, .site-name:visited {
+.site-name a, .site-name a:visited {
   color: #fff;
   font-family: var(--serif);
   font-size: 24px;
