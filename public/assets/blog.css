@@ -69,6 +69,10 @@ header.site-header {
   background: var(--portal-navy);
   color: #fff;
 }
+.site-name {
+  margin: 0;
+}
+
 .header-banner {
   display: flex;
   justify-content: space-between;
