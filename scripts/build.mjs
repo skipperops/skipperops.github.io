@@ -51,6 +51,8 @@ function buildArticle(post, template) {
     DATE_ISO: escapeHtml(post.pubDate),
     DATE_LABEL: escapeHtml(formatDate(post.pubDate)),
     UPDATED_DATE: updated,
+    SLUG: escapeHtml(post.slug),
+    SUMMARY: post.description ? '<p class="article-summary">' + escapeHtml(post.description) + '</p>' : '',
     CONTENT: markdown.render(post.content),
   });
 }
