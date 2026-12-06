@@ -4,30 +4,54 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="{{DESCRIPTION}}">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#003366">
   <link rel="stylesheet" href="/assets/blog.css">
   <link rel="canonical" href="{{CANONICAL_URL}}">
   <title>{{TITLE}} — Soe Thiha</title>
 </head>
 <body>
-  <div class="page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="page" id="top">
     <header class="site-header">
-      <a class="site-name" href="/">Soe Thiha</a>
-      <nav aria-label="Article navigation"><a href="/blog/">writings</a></nav>
-    </header>
-    <main>
-      <article>
-        <header class="article-header">
-          <h1>{{TITLE}}</h1>
-          <p class="article-date"><time datetime="{{DATE_ISO}}">{{DATE_LABEL}}</time>{{UPDATED_DATE}}</p>
-        </header>
-        <div class="article-content">{{CONTENT}}</div>
-      </article>
-      <nav class="article-footer" aria-label="More navigation">
-        <a href="/blog/">← All writings</a>
-        <a href="/">Home</a>
+      <div class="header-banner">
+        <p class="site-name"><a href="/">Soe Thiha</a></p>
+        <span class="header-meta">networks · linux · infrastructure</span>
+      </div>
+      <nav class="site-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="/#projects">projects</a></li>
+          <li><a href="/#work">work</a></li>
+          <li><a href="/#interests">interests</a></li>
+          <li><a href="/#writing">writing</a></li>
+          <li><a href="/#contact">contact</a></li>
+        </ul>
       </nav>
-    </main>
+    </header>
+    <div class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a> &raquo; <a href="/blog/">Writings</a> &raquo; <span>{{SLUG}}</span>
+    </div>
+    <div class="portal-body">
+      <main id="main">
+        <article class="article-frame">
+          <header class="article-header">
+            <div class="article-meta">
+              <time class="meta-badge" datetime="{{DATE_ISO}}">{{DATE_LABEL}}</time>{{UPDATED_DATE}}
+            </div>
+            <h1>{{TITLE}}</h1>
+            {{SUMMARY}}
+          </header>
+          <div class="article-content">{{CONTENT}}</div>
+        </article>
+        <nav class="article-footer" aria-label="More navigation">
+          <a href="/blog/">&laquo; Back to all writings</a>
+          <a href="#top">Top &uarr;</a>
+        </nav>
+      </main>
+    </div>
+    <footer class="site-footer">
+      <span>© 2026 Soe Thiha</span>
+      <a href="/">Home</a>
+    </footer>
   </div>
 </body>
 </html>
