@@ -1,733 +1,298 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Soe Thiha — network operations engineer interested in Linux, cloud infrastructure, networks, and practical systems.">
-  <meta name="theme-color" content="#003366">
-  <title>Soe Thiha</title>
-
-  <style>
-    :root {
-      color-scheme: light;
-      --bg: #eef3f8;
-      --surface: #ffffff;
-      --surface-alt: #f5f9fd;
-      --text: #1c242b;
-      --muted: #52606d;
-      --link: #004499;
-      --visited: #551a8b;
-      --portal-navy: #003366;
-      --portal-navy-dark: #002244;
-      --portal-ice: #dce8f5;
-      --portal-ice-light: #e9f1fa;
-      --portal-border: #9cb4cf;
-      --portal-rule: #c8d6e5;
-      --content-width: 760px;
-      --sans: Verdana, Arial, Helvetica, sans-serif;
-      --serif: Georgia, "Times New Roman", Times, serif;
-      --mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-    }
-
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box;
-      border-radius: 0 !important;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      min-width: 320px;
-      margin: 0;
-      background-color: var(--bg);
-      color: var(--text);
-      font: 13.5px/1.65 var(--sans);
-    }
-
-    a {
-      color: var(--link);
-      text-decoration-thickness: 1px;
-      text-underline-offset: 2px;
-    }
-
-    a:visited {
-      color: var(--visited);
-    }
-
-    a:hover {
-      color: #002255;
-      text-decoration-thickness: 2px;
-    }
-
-    a:focus-visible,
-    [tabindex]:focus-visible {
-      outline: 2px solid var(--portal-navy);
-      outline-offset: 2px;
-    }
-
-    h2,
-    h3,
-    p,
-    ul {
-      margin-top: 0;
-    }
-
-    .skip-link {
-      position: absolute;
-      top: 8px;
-      left: 8px;
-      z-index: 10;
-      padding: 6px 10px;
-      transform: translateY(-160%);
-      border: 1px solid var(--portal-navy-dark);
-      background: #fff;
-      color: var(--portal-navy-dark);
-      font-weight: 700;
-    }
-
-    .skip-link:focus {
-      transform: translateY(0);
-    }
-
-    .page {
-      width: min(calc(100% - 32px), var(--content-width));
-      margin: 22px auto 28px;
-      border: 1px solid var(--portal-border);
-      background-color: var(--surface);
-    }
-
-    /* Classic Portal Header & Navbar */
-
-    header {
-      border-bottom: 1px solid var(--portal-border);
-      background-color: var(--portal-navy);
-      color: #ffffff;
-    }
-
-    .header-banner {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 6px 16px;
-      padding: 15px 18px;
-      border-bottom: 1px solid var(--portal-navy-dark);
-    }
-
-    .site-name {
-      margin: 0;
-      font-family: var(--serif);
-      font-size: 24px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      line-height: 1.2;
-    }
-
-    .site-name a,
-    .site-name a:visited {
-      color: #ffffff;
-      text-decoration: none;
-    }
-
-    .header-meta {
-      color: #c5daf0;
-      font-family: var(--mono);
-      font-size: 11px;
-    }
-
-    nav {
-      padding: 7px 18px;
-      background-color: var(--portal-ice);
-      font-size: 12px;
-    }
-
-    nav ul {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 4px 0;
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-
-    nav li {
-      display: inline-flex;
-      align-items: center;
-    }
-
-    nav li + li::before {
-      content: "|";
-      margin: 0 11px;
-      color: #7c97b5;
-      font-size: 11px;
-    }
-
-    nav a,
-    nav a:visited {
-      color: var(--portal-navy);
-      font-weight: 700;
-      text-decoration: none;
-    }
-
-    nav a:hover {
-      color: #001a33;
-      text-decoration: underline;
-    }
-
-    /* Portal Content Area */
-
-    .portal-body {
-      padding: 16px 18px 18px;
-    }
-
-    /* Introduction Panel */
-
-    .intro {
-      margin-bottom: 18px;
-      padding: 13px 15px;
-      border: 1px solid var(--portal-border);
-      background-color: var(--surface-alt);
-    }
-
-    .intro-copy {
-      max-width: 640px;
-      margin-bottom: 10px;
-      font-size: 13.5px;
-    }
-
-    .quick-links {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 4px 0;
-      margin: 0;
-      padding-top: 8px;
-      border-top: 1px dashed var(--portal-rule);
-      font-family: var(--mono);
-      font-size: 12px;
-    }
-
-    .quick-links a + a::before {
-      content: "|";
-      margin: 0 10px;
-      color: #8ca4bf;
-      text-decoration: none;
-      display: inline-block;
-    }
-
-    /* Portal Section Boxes */
-
-    main > section {
-      margin-bottom: 18px;
-      border: 1px solid var(--portal-border);
-      background-color: var(--surface);
-      scroll-margin-top: 16px;
-    }
-
-    main > section:last-child {
-      margin-bottom: 0;
-    }
-
-    .section-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 6px 14px;
-      border-bottom: 1px solid var(--portal-border);
-      background-color: var(--portal-ice);
-    }
-
-    h2 {
-      margin: 0;
-      font-family: var(--serif);
-      font-size: 17px;
-      font-weight: 700;
-      line-height: 1.3;
-      color: var(--portal-navy);
-    }
-
-    .section-tag {
-      color: #466382;
-      font-family: var(--mono);
-      font-size: 10.5px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    .section-body {
-      padding: 14px 15px;
-    }
-
-    /* Item headings */
-
-    h3 {
-      margin: 0;
-      font-size: 13.5px;
-      font-weight: 700;
-      line-height: 1.5;
-      color: #102a43;
-    }
-
-    p {
-      margin-bottom: 10px;
-    }
-
-    .date,
-    .entry-kind,
-    .tools,
-    footer {
-      color: var(--muted);
-      font-family: var(--mono);
-    }
-
-    /* Projects */
-
-    .entry {
-      padding-bottom: 13px;
-      margin-bottom: 13px;
-      border-bottom: 1px solid var(--portal-rule);
-    }
-
-    .entry:last-of-type {
-      padding-bottom: 0;
-      margin-bottom: 12px;
-      border-bottom: 0;
-    }
-
-    .entry h3 {
-      display: inline;
-    }
-
-    .entry p {
-      margin: 6px 0 0;
-    }
-
-    .tools {
-      font-size: 11px;
-      line-height: 1.6;
-    }
-
-    .more-link {
-      margin: 0;
-      padding-top: 9px;
-      border-top: 1px dashed var(--portal-rule);
-      font-size: 12.5px;
-    }
-
-    /* Work and education */
-
-    .experience-line {
-      padding-bottom: 13px;
-      margin-bottom: 13px;
-      border-bottom: 1px solid var(--portal-rule);
-    }
-
-    .experience-line:last-child {
-      padding-bottom: 0;
-      margin-bottom: 0;
-      border-bottom: 0;
-    }
-
-    .date {
-      display: inline-block;
-      margin-bottom: 3px;
-      padding: 1px 6px;
-      border: 1px solid var(--portal-rule);
-      background-color: var(--surface-alt);
-      color: var(--portal-navy);
-      font-size: 11px;
-      line-height: 1.4;
-    }
-
-    .experience-line h3 {
-      margin-bottom: 1px;
-    }
-
-    .org-line {
-      color: var(--muted);
-      font-size: 12.5px;
-      font-weight: 700;
-    }
-
-    .experience-line p {
-      margin: 5px 0 0;
-    }
-
-    /* Technologies and interests */
-
-    .columns {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    .sub-box {
-      padding: 10px 12px;
-      border: 1px solid var(--portal-rule);
-      background-color: var(--surface-alt);
-    }
-
-    .sub-box h3 {
-      margin-bottom: 5px;
-      padding-bottom: 4px;
-      border-bottom: 1px solid var(--portal-rule);
-      color: var(--portal-navy);
-    }
-
-    .sub-box p {
-      margin: 0;
-      font-size: 13px;
-    }
-
-    /* Certifications */
-
-    .certifications {
-      margin-top: 14px;
-      padding: 10px 12px;
-      border: 1px solid var(--portal-rule);
-      background-color: var(--surface-alt);
-    }
-
-    .certifications h3 {
-      margin-bottom: 7px;
-      padding-bottom: 4px;
-      border-bottom: 1px solid var(--portal-rule);
-      color: var(--portal-navy);
-    }
-
-    .certification-list {
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-
-    .certification-list li {
-      padding: 3px 0;
-      font-size: 13px;
-    }
-
-    .certification-list li::before {
-      content: "▪ ";
-      color: var(--portal-navy);
-    }
-
-    /* Writing */
-
-    .writing-list {
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-
-    .writing-list li {
-      display: grid;
-      grid-template-columns: 135px minmax(0, 1fr);
-      column-gap: 14px;
-      align-items: baseline;
-      padding: 6px 0;
-      border-bottom: 1px solid var(--portal-rule);
-    }
-
-    .writing-list li:first-child {
-      padding-top: 0;
-    }
-
-    .writing-list li:last-child {
-      padding-bottom: 0;
-      border-bottom: 0;
-    }
-
-    .writing-list time {
-      color: var(--muted);
-      font: 12px/1.6 var(--mono);
-      white-space: nowrap;
-    }
-
-    .writing-list a {
-      font: 13px/1.6 var(--mono);
-    }
-
-    /* Contact and footer */
-
-    .contact-line {
-      margin-bottom: 6px;
-    }
-
-    .contact-email {
-      margin: 0;
-      font-family: var(--mono);
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    footer {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 7px 18px;
-      padding: 9px 18px;
-      border-top: 1px solid var(--portal-border);
-      background-color: var(--portal-ice);
-      color: var(--portal-navy);
-      font-size: 11px;
-      line-height: 1.5;
-    }
-
-    footer a,
-    footer a:visited {
-      color: var(--portal-navy);
-      font-weight: 700;
-      text-decoration: none;
-    }
-
-    footer a:hover {
-      text-decoration: underline;
-    }
-
-    /* Responsive layout */
-
-    @media (max-width: 560px) {
-      .page {
-        width: calc(100% - 20px);
-        margin: 12px auto 20px;
-      }
-
-      .header-banner {
-        padding: 12px 14px;
-      }
-
-      nav {
-        padding: 7px 14px;
-      }
-
-      nav li + li::before {
-        margin: 0 8px;
-      }
-
-      .portal-body {
-        padding: 12px 12px 14px;
-      }
-
-      .columns {
-        grid-template-columns: 1fr;
-        gap: 10px;
-      }
-
-      .writing-list li {
-        grid-template-columns: 1fr;
-        row-gap: 2px;
-      }
-
-      footer {
-        padding: 8px 14px;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soe Thiha — Personal Portal</title>
+<style>
+  :root {
+    --navy: #07345d;
+    --navy-dark: #052746;
+    --blue: #dce8f4;
+    --blue-soft: #eef4fa;
+    --line: #b7c8d8;
+    --ink: #202a34;
+    --muted: #5c6874;
+    --link: #064f91;
+    --paper: #fff;
+    --page: #edf1f5;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--page);
+    color: var(--ink);
+    font: 15px/1.62 Verdana, Arial, sans-serif;
+  }
+  a { color: var(--link); text-decoration: underline; text-underline-offset: 2px; }
+  a:visited { color: #563d79; }
+  a:hover { color: #9a3e18; }
+  .page {
+    width: min(100% - 32px, 980px);
+    margin: 26px auto 40px;
+    background: var(--paper);
+    border: 1px solid #aab9c7;
+    box-shadow: 0 2px 8px rgba(16, 40, 62, .08);
+  }
+  .masthead {
+    background: var(--navy);
+    color: #fff;
+    padding: 22px 28px 19px;
+    border-bottom: 4px solid var(--navy-dark);
+  }
+  .site-name {
+    display: inline-block;
+    margin: 0;
+    color: #fff;
+    font: normal 34px/1.2 Georgia, "Times New Roman", serif;
+    letter-spacing: -.5px;
+  }
+  .site-name a, .site-name a:visited { color: #fff; text-decoration: none; }
+  .tagline { margin: 6px 0 0; color: #d8e5f0; font: 13px/1.4 Verdana, Arial, sans-serif; }
+  .nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    padding: 0 18px;
+    background: var(--blue);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav a {
+    display: block;
+    padding: 10px 13px 9px;
+    color: var(--navy);
+    text-decoration: none;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .45px;
+    border-left: 1px solid transparent;
+    border-right: 1px solid transparent;
+  }
+  .nav a:hover, .nav a:focus {
+    background: #f7fafd;
+    border-color: var(--line);
+    text-decoration: underline;
+  }
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 245px;
+    gap: 24px;
+    padding: 25px 27px 30px;
+  }
+  main { min-width: 0; }
+  .intro {
+    padding: 17px 19px;
+    background: var(--blue-soft);
+    border: 1px solid var(--line);
+    border-left: 4px solid #6e91b2;
+    margin-bottom: 25px;
+  }
+  .intro h2 {
+    margin: 0 0 7px;
+    color: var(--navy);
+    font: normal 22px/1.3 Georgia, "Times New Roman", serif;
+  }
+  .intro p { margin: 0; }
+  .section { margin: 0 0 26px; scroll-margin-top: 16px; }
+  .section h2 {
+    margin: 0 0 12px;
+    padding: 0 0 7px;
+    border-bottom: 1px solid var(--line);
+    color: var(--navy);
+    font: normal 22px/1.25 Georgia, "Times New Roman", serif;
+  }
+  .section h3 {
+    margin: 15px 0 3px;
+    color: #263f57;
+    font: bold 15px/1.4 Georgia, "Times New Roman", serif;
+  }
+  .section p { margin: 5px 0 10px; }
+  .plain-list { margin: 0; padding-left: 20px; }
+  .plain-list li { margin: 4px 0; }
+  .project-list li { margin-bottom: 10px; }
+  .project-list strong { color: #263f57; }
+  .cert-list { list-style: none; margin: 0; padding: 0; }
+  .cert-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 0;
+    border-bottom: 1px dotted #c4d0da;
+  }
+  .cert-name { color: #263f57; font-weight: bold; }
+  .cert-meta { display: block; color: var(--muted); font-size: 11px; font-weight: normal; }
+  .verify-link { white-space: nowrap; font-size: 12px; }
+  .writing-list { list-style: none; margin: 0; padding: 0; }
+  .writing-list li {
+    display: grid;
+    grid-template-columns: 88px minmax(0, 1fr);
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px dotted #c4d0da;
+  }
+  .writing-list time { color: var(--muted); font-size: 12px; padding-top: 2px; }
+  .writing-list a { font-family: Georgia, "Times New Roman", serif; font-size: 16px; }
+  aside { min-width: 0; }
+  .sidebox {
+    border: 1px solid var(--line);
+    margin-bottom: 17px;
+    background: #fff;
+  }
+  .sidebox h2 {
+    margin: 0;
+    padding: 8px 11px;
+    background: var(--blue);
+    border-bottom: 1px solid var(--line);
+    color: var(--navy);
+    font: bold 13px/1.4 Verdana, Arial, sans-serif;
+  }
+  .sidebox .inside { padding: 11px 12px; font-size: 13px; }
+  .sidebox p { margin: 0 0 8px; }
+  .sidebox p:last-child { margin-bottom: 0; }
+  .sidebox ul { margin: 0; padding-left: 17px; }
+  .sidebox li { margin: 3px 0; }
+  .small-note { color: var(--muted); font-size: 12px; }
+  .footer {
+    padding: 13px 27px;
+    background: #f4f7fa;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 11px;
+  }
+  .footer a { margin-right: 12px; }
+  @media (max-width: 720px) {
+    .page { width: 100%; margin: 0; border-left: 0; border-right: 0; }
+    .masthead { padding: 19px 20px 16px; }
+    .site-name { font-size: 30px; }
+    .nav { padding: 0 8px; }
+    .nav a { padding: 10px 9px; font-size: 11px; }
+    .layout { grid-template-columns: 1fr; gap: 4px; padding: 20px; }
+    aside { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .sidebox { margin: 0; }
+    .footer { padding: 13px 20px; }
+  }
+  @media (max-width: 460px) {
+    aside { grid-template-columns: 1fr; }
+    .writing-list li { grid-template-columns: 1fr; gap: 1px; }
+  }
+</style>
 </head>
-
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+<div class="page">
+  <header class="masthead">
+    <h1 class="site-name"><a href="#">Soe Thiha</a></h1>
+    <p class="tagline">Network operations · ISP</p>
+  </header>
 
-  <div class="page" id="top">
+  <nav class="nav" aria-label="Main navigation">
+    <a href="#projects">Projects</a>
+    <a href="#work">Work</a>
+    <a href="#interests">Interests</a>
+    <a href="#writing">Writing</a>
+    <a href="#contact">Contact</a>
+  </nav>
 
-    <header>
-      <div class="header-banner">
-        <p class="site-name">
-          <a href="#top">Soe Thiha</a>
-        </p>
-      </div>
-
-      <nav aria-label="Main navigation">
-        <ul>
-          <li><a href="#projects">projects</a></li>
-          <li><a href="#work">work</a></li>
-          <li><a href="#interests">interests</a></li>
-          <li><a href="#writing">writing</a></li>
-          <li><a href="#contact">contact</a></li>
-        </ul>
-      </nav>
-    </header>
-
-    <div class="portal-body">
-      <section class="intro" aria-label="Introduction">
-        <p class="intro-copy">
-          I work on ISP network operations. This site is a small index of projects,
-          experiments, and notes from my work and learning around networks, Linux,
-          and infrastructure.
-        </p>
-
-        <p class="quick-links">
-          <a href="mailto:soethiha5125@gmail.com">Email</a>
-          <a href="https://github.com/yul1ux" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a href="https://www.linkedin.com/in/soe-thiha17" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        </p>
+  <div class="layout">
+    <main>
+      <section class="intro">
+        <h2>Welcome</h2>
+        <p>I work in network operations at an internet service provider in Myanmar. This is my personal corner of the web — an index of projects, experiments, and notes about networks, Linux, and infrastructure.</p>
       </section>
 
-      <main id="main">
+      <section class="section" id="projects">
+        <h2>Projects &amp; experiments</h2>
+        <ul class="plain-list project-list">
+          <li><strong>Khayee</strong> — A marketplace for outdoor trips around Mandalay. A small project exploring product design and web development.</li>
+          <li><strong>ISP network lab</strong> — A small ISP-style lab for exploring subscriber access, PPPoE, RADIUS, routing, and monitoring.</li>
+          <li><strong>Kubernetes homelab</strong> — A single-node learning environment for understanding Kubernetes fundamentals and cluster operations.</li>
+        </ul>
+      </section>
 
-        <section id="projects" aria-labelledby="projects-title">
-          <div class="section-bar">
-            <h2 id="projects-title">Projects &amp; experiments</h2>
-          </div>
+      <section class="section" id="work">
+        <h2>Work &amp; education</h2>
+        <h3>Maharnet — NOC Engineer</h3>
+        <p>Working with ISP network operations, monitoring, troubleshooting, and service availability.</p>
+        <h3>Diploma in Mechanical Engineering</h3>
+        <p>Government Technical Institute (GTI), Pyin Oo Lwin</p>
+      </section>
 
-          <div class="section-body">
-            <article class="entry">
-              <h3>
-                <a href="https://khayee-psi.vercel.app/" target="_blank" rel="noopener noreferrer">Khayee</a>
-              </h3>
-              <p>
-                A marketplace for outdoor trips around Mandalay. I worked on the
-                application, organizer workflows, authentication, trip management,
-                and image storage.
-              </p>
+      <section class="section" id="interests">
+        <h2>Interests &amp; tools</h2>
+        <p>Computer networks, Linux, cloud infrastructure, automation, and self-hosted systems.</p>
+        <p class="small-note">Currently exploring AWS, Terraform, containers, Kubernetes, and practical network engineering.</p>
+      </section>
 
-              <p class="tools">
-                Built with: Next.js, Supabase, TypeScript ·
-                <a href="https://khayee-psi.vercel.app/" target="_blank" rel="noopener noreferrer">Visit the site</a>
-              </p>
-            </article>
+      <section class="section" id="certifications">
+        <h2>Certifications</h2>
+        <ul class="cert-list">
+          <li>
+            <div><span class="cert-name">AWS Certified Solutions Architect – Associate</span></div>
+            <a class="verify-link" href="https://www.credly.com/badges/6777f1bc-d772-4327-a63c-084869854c32" target="_blank" rel="noopener noreferrer">Verify ↗</a>
+          </li>
+          <li>
+            <div><span class="cert-name">CS50's Introduction to Computer Science</span></div>
+            <a class="verify-link" href="https://certificates.cs50.io/a3b3914e-8dae-4efb-aeac-3a51f3c71f87.pdf?size=letter" target="_blank" rel="noopener noreferrer">Verify ↗</a>
+          </li>
+        </ul>
+      </section>
 
-            <article class="entry">
-              <h3>ISP network lab</h3>
-              <p>
-                A small ISP-style lab to explore subscriber access and network
-                operations, including PPPoE, RADIUS authentication, and MikroTik configuration.
-              </p>
+      <section class="section" id="writing">
+        <h2>Writing</h2>
+        <ul class="writing-list">
+          <!-- WRITINGS:START -->
+          <li>
+            <time datetime="2026-10-08">08 Oct 2026</time>
+            <a href="/blog/aws-saa-experience/">How I Passed AWS SAA-C03 Exam without Prior Cloud Experience?</a>
+          </li>
+          <!-- WRITINGS:END -->
+        </ul>
+        <p class="small-note" style="margin-top:10px"><a href="/blog/">Browse all posts &raquo;</a></p>
+      </section>
+    </main>
 
-              <p class="tools">Used: MikroTik CHR, RADIUSDesk, MariaDB, Docker</p>
-            </article>
-
-            <article class="entry">
-              <h3>Kubernetes homelab</h3>
-              <p>
-                A single-node K3s environment on Debian for practising cluster
-                administration, Helm deployments, Headlamp, and Kubernetes scheduling.
-              </p>
-
-              <p class="tools">Used: Debian, K3s, Helm, Headlamp</p>
-            </article>
-
-            <p class="more-link">
-              More experiments and source code are on
-              <a href="https://github.com/yul1ux" target="_blank" rel="noopener noreferrer">GitHub</a>.
-            </p>
-          </div>
-        </section>
-
-        <section id="work" aria-labelledby="work-title">
-          <div class="section-bar">
-            <h2 id="work-title">Work &amp; education</h2>
-          </div>
-
-          <div class="section-body">
-            <div class="experience-line">
-              <div class="date">2025 — Present</div>
-              <h3>Network Operations Center Engineer</h3>
-              <div class="org-line">Maharnet · FTTH ISP </div>
-
-              <p>
-                Monitor and support ISP network operations, customer connectivity,
-                network incidents, and infrastructure troubleshooting.
-              </p>
-            </div>
-
-            <div class="experience-line">
-              <div class="date">2018 — 2020</div>
-              <h3>Diploma in Mechanical Engineering</h3>
-              <div class="org-line">Government Technical Institute (GTI), Pyin Oo Lwin</div>
-            </div>
-          </div>
-        </section>
-
-        <section id="interests" aria-labelledby="interests-title">
-          <div class="section-bar">
-            <h2 id="interests-title">Technologies &amp; interests</h2>
-          </div>
-
-          <div class="section-body">
-            <div class="columns">
-              <div class="sub-box">
-                <h3>Working with</h3>
-                <p>ISP networking, Linux, Bash, Git, Docker, and Python.</p>
-              </div>
-
-              <div class="sub-box">
-                <h3>Learning and exploring</h3>
-                <p>AWS, Terraform, Kubernetes, and infrastructure automation.</p>
-              </div>
-            </div>
-
-            <div class="certifications">
-              <h3>Certifications</h3>
-
-              <ul class="certification-list">
-                <li>
-                  AWS Certified Solutions Architect – Associate
-                  · <a href="https://www.credly.com/badges/6777f1bc-d772-4327-a63c-084869854c32" target="_blank" rel="noopener noreferrer">Verify</a>
-                </li>
-
-                <li>
-                  CS50's Introduction to Computer Science
-                  · <a href="https://certificates.cs50.io/a3b3914e-8dae-4efb-aeac-3a51f3c71f87.pdf?size=letter" target="_blank" rel="noopener noreferrer">Verify</a>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </section>
-
-        <section id="writing" aria-labelledby="writing-title">
-          <div class="section-bar">
-            <h2 id="writing-title">Writings</h2>
-          </div>
-
-          <div class="section-body">
-            <ul class="writing-list">
-              <!-- WRITINGS:START -->
-              <li>
-                <time datetime="2026-10-08">Oct 8, 2026</time>
-                <a href="/blog/aws-saa-experience/">How I Passed AWS SAA-C03 Exam without Prior Cloud Experience?</a>
-              </li>
-              <!-- WRITINGS:END -->
-            </ul>
-          </div>
-        </section>
-
-        <section id="contact" aria-labelledby="contact-title">
-          <div class="section-bar">
-            <h2 id="contact-title">Contact</h2>
-          </div>
-
-          <div class="section-body">
-            <p class="contact-line">
-              For a conversation about networks, Linux, cloud infrastructure, or a project:
-            </p>
-
-            <p class="contact-email">
-              <a href="mailto:soethiha5125@gmail.com">soethiha5125@gmail.com</a>
-            </p>
-          </div>
-        </section>
-
-      </main>
-    </div>
-
-    <footer>
-      <span>© 2026 Soe Thiha</span>
-      <a href="#top">Back to top ↑</a>
-    </footer>
-
+    <aside>
+      <section class="sidebox">
+        <h2>About this site</h2>
+        <div class="inside">
+          <p>A personal website about the things I build, learn, and find interesting.</p>
+        </div>
+      </section>
+      <section class="sidebox">
+        <h2>Currently learning</h2>
+        <div class="inside">
+          <ul>
+            <li>AWS &amp; Terraform</li>
+            <li>Linux &amp; containers</li>
+            <li>Kubernetes</li>
+            <li>Network engineering</li>
+          </ul>
+        </div>
+      </section>
+      <section class="sidebox">
+        <h2>Elsewhere</h2>
+        <div class="inside">
+          <p><a href="https://github.com/yul1ux">GitHub</a></p>
+          <p><a href="https://www.linkedin.com/in/soe-thiha17">LinkedIn</a></p>
+          <p><a href="mailto:soethiha5125@gmail.com">Email</a></p>
+        </div>
+      </section>
+      <section class="sidebox">
+        <h2>Site index</h2>
+        <div class="inside">
+          <p><a href="#projects">Projects</a></p>
+          <p><a href="#work">Work &amp; education</a></p>
+          <p><a href="#interests">Interests</a></p>
+          <p><a href="#writing">Writing archive</a></p>
+        </div>
+      </section>
+    </aside>
   </div>
+
+  <footer class="footer">
+    <span>© 2026 Soe Thiha</span>
+  </footer>
+</div>
 </body>
 </html>
