@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="{{DESCRIPTION}}">
-  <meta name="theme-color" content="#003366">
+  <meta name="theme-color" content="#07345d">
   <link rel="stylesheet" href="/assets/blog.css">
   <link rel="canonical" href="{{CANONICAL_URL}}">
   <title>{{TITLE}} — Soe Thiha</title>
@@ -12,44 +12,78 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="page" id="top">
-    <header class="site-header">
-      <div class="header-banner">
-        <p class="site-name"><a href="/">Soe Thiha</a></p>
-      </div>
-      <nav class="site-nav" aria-label="Main navigation">
-        <ul>
-          <li><a href="/#projects">projects</a></li>
-          <li><a href="/#work">work</a></li>
-          <li><a href="/#interests">interests</a></li>
-          <li><a href="/#writing">writing</a></li>
-          <li><a href="/#contact">contact</a></li>
-        </ul>
-      </nav>
+    <header class="masthead">
+      <h1 class="site-name"><a href="/">Soe Thiha</a></h1>
+      <p class="tagline">Network operations · ISP</p>
     </header>
-    <div class="breadcrumb" aria-label="Breadcrumb">
-      <a href="/">Home</a> &raquo; <a href="/blog/">Writings</a> &raquo; <span>{{SLUG}}</span>
-    </div>
-    <div class="portal-body">
+
+    <nav class="nav" aria-label="Main navigation">
+      <a href="/#projects">Projects</a>
+      <a href="/#work">Work</a>
+      <a href="/#interests">Interests</a>
+      <a href="/#writing">Writing</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+
+    <div class="layout">
       <main id="main">
-        <article class="article-frame">
+        <p class="breadcrumb"><a href="/">Home</a> &raquo; <a href="/blog/">Writing</a> &raquo; {{TITLE}}</p>
+        <article class="section article-frame">
           <header class="article-header">
-            <div class="article-meta">
-              <time class="meta-badge" datetime="{{DATE_ISO}}">{{DATE_LABEL}}</time>{{UPDATED_DATE}}
-            </div>
-            <h1>{{TITLE}}</h1>
+            <p class="article-meta">
+              <time datetime="{{DATE_ISO}}">{{DATE_LABEL}}</time>{{UPDATED_DATE}}
+            </p>
+            <h2>{{TITLE}}</h2>
             {{SUMMARY}}
           </header>
           <div class="article-content">{{CONTENT}}</div>
         </article>
         <nav class="article-footer" aria-label="More navigation">
           <a href="/blog/">&laquo; Back to all writings</a>
-          <a href="#top">Top &uarr;</a>
+          <a href="#top">Back to top ↑</a>
         </nav>
       </main>
+
+      <aside>
+        <section class="sidebox">
+          <h2>About this site</h2>
+          <div class="inside">
+            <p>A personal website about the things I build, learn, and find interesting.</p>
+          </div>
+        </section>
+        <section class="sidebox">
+          <h2>Currently learning</h2>
+          <div class="inside">
+            <ul>
+              <li>AWS &amp; Terraform</li>
+              <li>Linux &amp; containers</li>
+              <li>Kubernetes</li>
+              <li>Network engineering</li>
+            </ul>
+          </div>
+        </section>
+        <section class="sidebox">
+          <h2>Elsewhere</h2>
+          <div class="inside">
+            <p><a href="https://github.com/yul1ux">GitHub</a></p>
+            <p><a href="https://www.linkedin.com/in/soe-thiha17">LinkedIn</a></p>
+            <p><a href="mailto:soethiha5125@gmail.com">Email</a></p>
+          </div>
+        </section>
+        <section class="sidebox">
+          <h2>Site index</h2>
+          <div class="inside">
+            <p><a href="/#projects">Projects</a></p>
+            <p><a href="/#work">Work &amp; education</a></p>
+            <p><a href="/#interests">Interests</a></p>
+            <p><a href="/#writing">Writing archive</a></p>
+          </div>
+        </section>
+      </aside>
     </div>
-    <footer class="site-footer">
+
+    <footer class="footer">
       <span>© 2026 Soe Thiha</span>
-      <a href="/">Home</a>
     </footer>
   </div>
 </body>
